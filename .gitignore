@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Local session files
+CLAUDE.md
+notes/
+*.zip
