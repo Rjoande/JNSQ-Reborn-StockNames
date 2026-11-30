@@ -447,14 +447,17 @@ def gen_stocknames(d):
         e.open(f"@Contracts:{NEEDS}:FINAL")
         e.open("@ISRU")
         e.open("@RESOURCE_REQUEST:HAS[#Name[Ore]]")
+        # Forbidden is multi-valued (classic JNSQ adds its own): a plain "@Forbidden ="
+        # edits only the first one, so replace by value on every occurrence.
         for v in d["forbidden"]:
-            e.line(f"@Forbidden = {m(v)}")
+            e.line(f"@Forbidden,* ^= :^{v}$:{m(v)}:")
         e.close()
         e.close()
         e.close()
     rb = d["researchbodies"]
     if rb["name"]:
-        e.open(f"@RESEARCHBODIES:HAS[#name[{rb['name']}]]:NEEDS[ResearchBodies,JNSQ-Reborn]:FINAL")
+        # JNSQ-Reborn's RESEARCHBODIES node is not gated on ResearchBodies: rename it anyway.
+        e.open(f"@RESEARCHBODIES:HAS[#name[{rb['name']}]]:{NEEDS}:FINAL")
         for node, keys in (("ONDISCOVERY", rb["ondiscovery"]), ("IGNORELEVELS", rb["ignorelevels"])):
             if keys:
                 e.open(f"@{node}")

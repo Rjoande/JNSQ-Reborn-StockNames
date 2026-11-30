@@ -23,6 +23,9 @@ from cfglib import parse  # noqa: E402
 
 TOKEN = re.compile(r"JNSQ[A-Z][a-z]+")
 ALLOW = {"JNSQReborn", "JNSQTag"}
+# Snapshot Kopernicus takes in :LAST[zKopernicus], before :FINAL; only used to diff
+# user settings, and HomeWorldName is never written back from it.
+SKIP_KINDS = {"Kopernicus_config_backup"}
 
 
 def main():
@@ -38,6 +41,7 @@ def main():
     leftovers = Counter()
     where = defaultdict(Counter)
     current = "?"
+    kind = None
     for line in text.split("\n"):
         s = line.strip()
         if s.startswith("name = ") and current == "UrlConfig?":
@@ -45,8 +49,13 @@ def main():
             continue
         if s == "UrlConfig":
             current = "UrlConfig?"
+            kind = None
             continue
+        if kind is None and s and s != "{" and not s.startswith("parentUrl"):
+            kind = s
         if "JNSQ" not in s or s.startswith("//"):
+            continue
+        if kind in SKIP_KINDS:
             continue
         for mt in TOKEN.finditer(s):
             tok = mt.group(0)

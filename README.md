@@ -37,11 +37,14 @@ Nothing inside `GameData/JNSQ-Reborn` is modified.
 
 Requirements: JNSQ-Reborn 1.0.1 (the SpaceDock release, the one this patch is validated against), ModuleManager 4.2.x. No other dependency. The unofficial GitHub copy of JNSQ-Reborn changes only numeric values in `Bodies/`, so the patch should work with it too, but that is not tested.
 
+The patch is inert without JNSQ-Reborn: every node is gated on `:NEEDS[JNSQ-Reborn]`, so installing it on stock KSP or on classic JNSQ alone changes nothing (verified in game).
+
 **Save games.** If you already have a career started on plain JNSQ-Reborn, its vessels and science subjects are stored with the `JNSQ*` names and will not survive this patch. Start a new game, or do not install it. A save started on classic JNSQ, on the other hand, keeps the stock names and can in principle be loaded; terrain has changed under landed vessels, so treat that as an experiment and keep a backup.
 
 ## Known limitations
 
 - `Configs/ScienceParamModifier.cfg` of JNSQ-Reborn selects its entries with `JNSQ*` names in a pass that runs before this patch; with Science Param Modifier installed those adjustments will not apply.
+- Science result texts come back for the stock biomes only. JNSQ's own biomes (Kerbin's Lowlands, for example) have no stock text, so the game shows the generic one, as on classic JNSQ.
 - Rational Resources and Blueshift configs are renamed but have not been validated in a game with those mods installed.
 - JNSQ-Reborn's `Configs/CommNetConstellation.cfg` and classic JNSQ's file of the same name both run in `:LAST[JNSQ]` and both delete and re-create the ground station list; the classic one is applied last and wins. This is independent from the names and is not fixed by this patch.
 - JNSQ-Reborn's Kerbal Konstructs sites use the models of Omega's Stockalike Structures, Kerbin Side Remastered, Tundra's Space Center and Ordinary Konstruction Co. Without those packs Kerbal Konstructs logs one "No Model named ..." line per missing static, with or without this patch. Kerbin Side Remastered and Ordinary Konstruction Co also ship bases placed on the stock Kerbin (`Statics/ExampleBases`, `Bases`): this patch removes those placements, and you can simply not install those folders.
