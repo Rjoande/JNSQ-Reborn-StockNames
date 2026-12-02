@@ -1,8 +1,8 @@
 # Changelog
 
-## v1.0.2 [unreleased]
+## v1.0.2
 
-- Rename the ISRU contract `Forbidden = JNSQLindor` on every occurrence: the key is multi-valued and the previous edit only changed the first one, left by classic JNSQ.
+- Fix the ISRU contract exclusions: v1.0.1 overwrote the stock `Forbidden = Sun` with `Lindor` and left `JNSQLindor` in place. `Sun` is excluded again.
 - Rename JNSQ-Reborn's ResearchBodies node even when ResearchBodies is not installed (the node exists anyway; `check_cache.py` reported it as a leftover).
 - `check_cache.py` ignores Kopernicus' `Kopernicus_config_backup` snapshot, taken before `:FINAL` and never written back.
 - Validated against JNSQ-Reborn 1.0.1; verified inert on stock KSP and on classic JNSQ without JNSQ-Reborn.

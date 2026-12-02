@@ -447,8 +447,8 @@ def gen_stocknames(d):
         e.open(f"@Contracts:{NEEDS}:FINAL")
         e.open("@ISRU")
         e.open("@RESOURCE_REQUEST:HAS[#Name[Ore]]")
-        # Forbidden is multi-valued (classic JNSQ adds its own): a plain "@Forbidden ="
-        # edits only the first one, so replace by value on every occurrence.
+        # Forbidden is multi-valued (stock lists Sun and Jool): a plain "@Forbidden ="
+        # overwrites the first one, so replace by value on every occurrence.
         for v in d["forbidden"]:
             e.line(f"@Forbidden,* ^= :^{v}$:{m(v)}:")
         e.close()
