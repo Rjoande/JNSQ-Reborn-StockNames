@@ -1,3 +1,7 @@
+![JNSQ-Reborn StockNames](https://rjoande.github.io/headers/jnsq-stocknames.jpg)
+
+[![Version](https://img.shields.io/github/v/release/Rjoande/JNSQ-Reborn-StockNames?include_prereleases&label=version&labelColor=1b2130&color=f2a541)](https://github.com/Rjoande/JNSQ-Reborn-StockNames/releases)
+
 # JNSQ-Reborn-StockNames
 
 ModuleManager patch that gives the celestial bodies of [JNSQ-Reborn](https://spacedock.info/mod/4437/JNSQ%20Reborn) ([forum thread](https://forum.kerbalspaceprogram.com/topic/231448-112x-jnsq-reborn-bringing-jnsq-into-the-modern-era/)) their stock internal names back (`Kerbin` instead of `JNSQKerbin`, `Mun` instead of `JNSQMun`, and so on for all 31 bodies), so that the rest of the KSP ecosystem keeps working with it.
